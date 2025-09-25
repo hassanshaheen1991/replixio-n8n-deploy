@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: replixio-n8n
+    env: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+
+    disk:
+      name: n8n-data
+      mountPath: /home/node/.n8n
+      sizeGB: 5
+
+    envVars:
+      - key: N8N_BASIC_AUTH_ACTIVE
+        value: "true"
+      - key: N8N_BASIC_AUTH_USER
+        value: "admin"
+      - key: N8N_BASIC_AUTH_PASSWORD
+        value: "Nila@2020@2025"
+      - key: N8N_ENCRYPTION_KEY
+        value: "3c7f08b2e91d4f5a83c1d0e4b9a7f2c6b1e3a4d58f7c9d0a2b3e5f7a9c2d4f6g"
+      - key: N8N_PORT
+        value: "5678"
+      - key: N8N_PROTOCOL
+        value: "https"
+      - key: N8N_HOST
+        value: "SET_ME_AFTER_DEPLOY"
+      - key: WEBHOOK_URL
+        value: "https://SET_ME_AFTER_DEPLOY/"
+      - key: EXECUTIONS_DATA_SAVE_ON_SUCCESS
+        value: "none"
+      - key: EXECUTIONS_DATA_SAVE_ON_ERROR
+        value: "all"
+      - key: EXECUTIONS_PROCESS
+        value: "main"
